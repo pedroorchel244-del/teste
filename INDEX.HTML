@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para o Meu Amor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="bg-decor" class="bg-decor">
+        <span class="bg-heart heart-1"></span>
+        <span class="bg-heart heart-2"></span>
+        <span class="bg-heart heart-3"></span>
+        <span class="bg-star star-1"></span>
+        <span class="bg-star star-2"></span>
+        <span class="bg-star star-3"></span>
+        <span class="bg-star star-4"></span>
+    </div>
+
+    <div id="login-screen" class="screen">
+        <div class="login-box">
+            <h1>❤️ Feliz Dia dos Namorados ❤️</h1>
+            <p class="login-subtitle">Esse cantinho foi feito só para você. Entre e sinta o calor desse abraço virtual.</p>
+            <input type="text" id="username" placeholder="Usuário">
+            <input type="password" id="password" placeholder="Senha">
+            <button type="button" onclick="entrar()">Entrar</button>
+            <p id="error-msg" class="error"></p>
+        </div>
+        <div class="login-hearts">
+            <span class="login-heart">❤️</span>
+            <span class="login-heart">💗</span>
+            <span class="login-heart">💕</span>
+            <span class="login-heart">💖</span>
+            <span class="login-heart">💘</span>
+        </div>
+    </div>
+
+    <div id="main-app" class="screen hidden">
+        <div id="overlay" class="overlay hidden" onclick="toggleMenu()"></div>
+
+        <aside id="sidebar" class="sidebar">
+            <button class="close-btn" onclick="toggleMenu()">✖</button>
+            <h2>Menuzinho ❤️</h2>
+            <nav>
+                <button type="button" class="menu-link" onclick="mostrarSecao('inicio'); toggleMenu()">🏠 Início</button>
+                <button type="button" class="menu-link" onclick="mostrarSecao('galeria'); toggleMenu()">📸 Nossa Galeria</button>
+                
+                <button type="button" class="menu-link" onclick="mostrarSecao('cartas'); toggleMenu()">✉️ Cartas</button>
+
+                <button type="button" class="menu-link" onclick="mostrarSecao('mensagem'); toggleMenu()">💌 Mensagem Especial</button>
+                <button type="button" class="menu-link" onclick="mostrarSecao('surpresa'); toggleMenu()">🎁 Surpresa</button>
+                <button type="button" class="menu-link" onclick="sair()">🚪 Sair</button>
+            </nav>
+        </aside>
+
+        <header>
+            <button class="menu-btn" onclick="toggleMenu()">☰</button>
+            <div>
+                <h2>Nosso App ❤️</h2>
+                <p class="subtitle">Um presente digital cheio de carinho.</p>
+            </div>
+        </header>
+
+        <main>
+            <section id="inicio" class="content-section active">
+                <div class="card intro-card">
+                    <h3>Bem-vinda, bbzinha! 🥰</h3>
+                    <p>Fiz esse cantinho especial só para nós dois. Explore o menu para ver o carinho e as surpresas que preparei para você.</p>
+                    <button class="secondary-btn" onclick="showCompliment()">Receber uma surpresa 💌</button>
+                    <div id="countdown-full" class="countdown-full" aria-live="polite">
+                        <div class="countdown-block">
+                            <h4>Tempo juntos</h4>
+                            <div class="countdown-grid" id="elapsed-grid">
+                                <!-- preenchido pelo script -->
+                            </div>
+                        </div>
+                        <div class="countdown-block">
+                            <h4>Para o próximo aniversário</h4>
+                            <div class="countdown-grid" id="next-grid">
+                                <!-- preenchido pelo script -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="heart-animation">❤️</div>
+            </section>
+
+            <section id="galeria" class="content-section hidden">
+                <div class="card">
+                    <h3>Nossos Momentos 📸</h3>
+                    <p>Toque em qualquer foto para ver maior e lembrar desses instantes.</p>
+                </div>
+                <div class="gallery-grid">
+                    <img src="no.jpg" alt="Momento 1" onclick="openPreview(this)" onerror="this.onerror=null;this.src='no.jpg'">
+                    <img src="no1.jpg" alt="Momento 2" onclick="openPreview(this)" onerror="this.onerror=null;this.src='no.jpg'">
+                    <img src="no2.jpg" alt="Momento 3" onclick="openPreview(this)" onerror="this.onerror=null;this.src='no.jpg'">
+                    <img src="no3.jpg" alt="Momento 4" onclick="openPreview(this)" onerror="this.onerror=null;this.src='no.jpg'">
+                    <img src="no4.jpg" alt="Momento 5" onclick="openPreview(this)" onerror="this.onerror=null;this.src='no.jpg'">
+                    <img src="no5.jpg" alt="Momento 6" onclick="openPreview(this)" onerror="this.onerror=null;this.src='no.jpg'">
+                    <img src="no6.jpg" alt="Momento 7" onclick="openPreview(this)" onerror="this.onerror=null;this.src='no.jpg'">
+                    <img src="n07.jpg" alt="Momento 8" onclick="openPreview(this)" onerror="this.onerror=null;this.src='no.jpg'">
+                    <img src="no8.jpg" alt="Momento 9" onclick="openPreview(this)" onerror="this.onerror=null;this.src='no.jpg'">
+                    <img src="no9.png" alt="Momento 10" onclick="openPreview(this)" onerror="this.onerror=null;this.src='no.jpg'">
+                    <img src="no10.jpg" alt="Momento 11" onclick="openPreview(this)" onerror="this.onerror=null;this.src='no.jpg'">
+                    <img src="no11.jpg" alt="Momento 12" onclick="openPreview(this)" onerror="this.onerror=null;this.src='no.jpg'">
+                    <img src="no12.jpg" alt="Momento 13" onclick="openPreview(this)" onerror="this.onerror=null;this.src='no.jpg'">
+                    <img src="no13.jpg" alt="Momento 14" onclick="openPreview(this)" onerror="this.onerror=null;this.src='no.jpg'">
+                    <img src="no14.jpg" alt="Momento 15" onclick="openPreview(this)" onerror="this.onerror=null;this.src='no.jpg'">
+                    <img src="no15.jpg" alt="Momento 16" onclick="openPreview(this)" onerror="this.onerror=null;this.src='no.jpg'">
+                    <img src="no16.jpg" alt="Momento 17" onclick="openPreview(this)" onerror="this.onerror=null;this.src='no.jpg'">
+                    <img src="no17.jpg" alt="Momento 18" onclick="openPreview(this)" onerror="this.onerror=null;this.src='no.jpg'">
+                    <img src="no18.jpg" alt="Momento 19" onclick="openPreview(this)" onerror="this.onerror=null;this.src='no.jpg'">
+                    <img src="no19.jpg" alt="Momento 20" onclick="openPreview(this)" onerror="this.onerror=null;this.src='no.jpg'">
+                </div>
+            </section>
+
+            <section id="mensagem" class="content-section hidden">
+                <div class="card">
+                    <h3>Para Você 💌</h3>
+                    <div class="letter-box" id="letter-box">
+                        <p id="letter-line-1"></p>
+                        <p id="letter-line-2"></p>
+                        <p id="letter-line-3"></p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="cartas" class="content-section hidden">
+                <div class="card">
+                    <h3>Cartas para Você ✉️</h3>
+                    <p>Toque em qualquer carta para abrir e ler — tem surpresinhas dentro.</p>
+                </div>
+                <div class="cards-grid">
+                    <div class="card-letter" data-index="0" onclick="openLetter(0)">
+                        <div class="letter-thumb">A</div>
+                        <div class="letter-title">Carta 1</div>
+                    </div>
+                    <div class="card-letter" data-index="1" onclick="openLetter(1)">
+                        <div class="letter-thumb">B</div>
+                        <div class="letter-title">Carta 2</div>
+                    </div>
+                    <div class="card-letter" data-index="2" onclick="openLetter(2)">
+                        <div class="letter-thumb">C</div>
+                        <div class="letter-title">Carta 3</div>
+                    </div>
+                    <div class="card-letter" data-index="3" onclick="openLetter(3)">
+                        <div class="letter-thumb">D</div>
+                        <div class="letter-title">Carta 4</div>
+                    </div>
+                    <div class="card-letter" data-index="4" onclick="openLetter(4)">
+                        <div class="letter-thumb">E</div>
+                        <div class="letter-title">Carta 5</div>
+                    </div>
+                    <div class="card-letter" data-index="5" onclick="openLetter(5)">
+                        <div class="letter-thumb">F</div>
+                        <div class="letter-title">Carta 6</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="surpresa" class="content-section hidden">
+                <div class="card surprise-card">
+                    <h3>Uma Surpresa Especial 🎁</h3>
+                    <p>O melhor presente de Dia dos Namorados é estar com você, mas te preparei um momento mágico cheio de carinho.</p>
+                    <div class="gift-box" onclick="toggleGift()">
+                        <div class="gift-lid"></div>
+                        <div class="gift-body"></div>
+                        <span>Clique para abrir</span>
+                    </div>
+                    <p class="gift-text hidden" id="gift-text">Você é minha alegria diária. Te amo além das palavras. 💖</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="preview-modal" class="modal hidden" onclick="closePreview(event)">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closePreview(event)">✖</button>
+            <img id="preview-img" src="" alt="Preview">
+            <p id="preview-caption"></p>
+        </div>
+    </div>
+
+    <div id="letter-modal" class="modal hidden" onclick="closeLetter(event)">
+        <div class="modal-content letter-modal-content">
+            <button class="modal-close" onclick="closeLetter(event)">✖</button>
+            <h3 id="letter-modal-title">Carta</h3>
+            <div id="letter-modal-body" class="letter-modal-body"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
